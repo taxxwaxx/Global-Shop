@@ -11,7 +11,7 @@ import { admin } from './admin.js';
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 const SITE = (process.env.SITE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
-if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY));
+app.set('trust proxy', 1);
 
 app.use(helmet({
   contentSecurityPolicy: { directives: { 'img-src': ["'self'", 'data:', 'blob:'], 'upgrade-insecure-requests': process.env.COOKIE_SECURE === '1' ? [] : null } },
